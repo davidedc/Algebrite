@@ -51,6 +51,10 @@ export function det(p1: Tensor): U {
 
 // determinant of n * n matrix elements on the stack
 export function determinant(elements: readonly U[], n: number): U {
+  if (n === 0) {
+    return Constants.one;
+  }
+
   let q = 0;
   const a: number[] = [];
   //int *a, *c, *d
